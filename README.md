@@ -74,9 +74,9 @@ winget install --id WinSCP.WinSCP -e
 ## 🚀 Quick Start Guide
 
 ### 1. Installation & First-Time Setup
-Clone or copy this repository to your preferred tools location (e.g. `D:\websites\_common_scripts\deploy`):
+Clone or copy this repository to your preferred tools location (e.g. `D:\projects\syncpulse`):
 ```powershell
-git clone https://github.com/your-username/syncpulse.git D:\websites\_common_scripts\deploy
+git clone https://github.com/your-username/syncpulse.git D:\projects\syncpulse
 ```
 
 Run **`install_winscp.bat`** (or double-click it in Windows Explorer):
@@ -127,13 +127,13 @@ To have SyncPulse start automatically whenever you log into Windows:
 2. Right-click inside the folder &rarr; **New** &rarr; **Shortcut**.
 3. In the location box, enter the full path to `Start-Tray.vbs`:
    ```text
-   wscript.exe "D:\websites\_common_scripts\deploy\Start-Tray.vbs"
+   wscript.exe "D:\projects\syncpulse\Start-Tray.vbs"
    ```
 4. Name the shortcut **SyncPulse Tray** and click **Finish**.
 
 ### Option B: Windows Task Scheduler (Recommended for Power Users)
 ```powershell
-$action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument '"D:\websites\_common_scripts\deploy\Start-Tray.vbs"'
+$action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument '"D:\projects\syncpulse\Start-Tray.vbs"'
 $trigger = New-ScheduledTaskTrigger -AtLogOn
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit 0
 Register-ScheduledTask -TaskName 'SyncPulseTray' -Action $action -Trigger $trigger -Settings $settings
@@ -227,7 +227,7 @@ If a host is not listed in `known-hosts.json`, SyncPulse safely falls back to `a
 ## 📁 Repository & Configuration Structure
 
 ```text
-d:\websites\_common_scripts\deploy/
+D:\projects\syncpulse/
 ├── Deploy-Site.ps1          # Core CLI sync engine & WinSCP interface
 ├── Deploy-Tray.ps1          # System tray controller & WinForms UI
 ├── Start-Tray.vbs           # Silent background launcher
